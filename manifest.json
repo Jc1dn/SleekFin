@@ -4,10 +4,10 @@
     "name": "SleekFin",
     "description": "The ultimate Jellyfin Web revamp, with new elements, styles, plus compatible with the most popular plugins.",
     "overview": "The ultimate Jellyfin Web revamp, with new elements, styles, plus compatible with the most popular plugins.",
-    "owner": "varunaditya-plus",
+    "owner": "Jc1dn",
     "category": "General",
-    "imageUrl": "https://raw.githubusercontent.com/varunaditya-plus/SleekFin/main/thumb.png",
-    "repositoryUrl": "https://github.com/varunaditya-plus/SleekFin",
+    "imageUrl": "https://raw.githubusercontent.com/Jc1dn/SleekFin/main/thumb.png",
+    "repositoryUrl": "https://github.com/Jc1dn/SleekFin",
     "versions": [
       {
         "version": "1.9.0.0",

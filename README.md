@@ -60,7 +60,7 @@ Like what you see? Check out the demo at [sleekfin.varunaditya.xyz](https://slee
 1. Open **Dashboard → Plugins → Manage Repositories**.
 2. Click **New Repository** and paste this repository URL:
 ```
-https://raw.githubusercontent.com/varunaditya-plus/SleekFin/main/manifest.json
+https://raw.githubusercontent.com/Jc1dn/SleekFin/main/manifest.json
 ```
 3. Now, in the sidebar, go to **Plugins**, select **All** in the filters above the plugins, click SleekFin, and click **Install**.
 4. Now you have to restart your Jellyfin instance. Go to **Dashboard** and click the **Restart** button. You're done!
