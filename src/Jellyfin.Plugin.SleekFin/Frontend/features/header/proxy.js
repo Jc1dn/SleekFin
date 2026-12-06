@@ -2,7 +2,7 @@ import { dom, h, render } from '../../shared/runtime.js';
 import { HeaderOverflowDrawer } from './HeaderOverflowDrawer.jsx';
 import { getPopupViewport } from '../../shared/popupPosition.js';
 import { kefinHomeCategory } from '../../shared/kefin.js';
-import { HEADER_CONTROL_SELECTOR, JE_LAUNCHER_SELECTOR, KEFIN_HOME_SELECTOR, LABELS, cloneSourceTemplate, currentSource, discoverHeaderControls, legacyAlias, refreshRecordVisual, sourceDisabled, sourceNativeHidden } from './inventory.js';
+import { HEADER_CONTROL_SELECTOR, JE_LAUNCHER_SELECTOR, KEFIN_HOME_SELECTOR, LABELS, MODERN_USER_MENU_SELECTOR, cloneSourceTemplate, currentSource, discoverHeaderControls, legacyAlias, refreshRecordVisual, sourceDisabled, sourceNativeHidden } from './inventory.js';
 import { clearNativeHeaderItem, isTvLayout, mark, setStyle } from './shared.js';
 
 function recordForKey(key, discoveries) {
@@ -94,6 +94,23 @@ function activateSource(mount, record) {
   record.source.click();
 }
 
+// On phones the account menu opens centred over the docked bar, like the other header panels, instead of hanging off the avatar.
+// MUI positions the paper when it opens, so this waits for it to render before moving it.
+function centerCompactMenu(mount, anchor, frames = 12) {
+  const paper = document.querySelector(`${MODERN_USER_MENU_SELECTOR}:not(.MuiModal-hidden) .MuiPopover-paper`);
+  if (!paper?.offsetWidth) {
+    if (frames > 0) window.requestAnimationFrame(() => centerCompactMenu(mount, anchor, frames - 1));
+    return;
+  }
+  const viewport = getPopupViewport();
+  const bar = (mount.proxy || anchor).getBoundingClientRect();
+  const above = bar.top > viewport.top + viewport.height / 2;
+  const height = Math.min(paper.offsetHeight, Math.max(0, (above ? bar.top - viewport.top : viewport.bottom - bar.bottom) - 18));
+  setStyle(mount, paper, 'left', `${Math.round(Math.max(viewport.left + 8, viewport.left + (viewport.width - paper.offsetWidth) / 2))}px`);
+  setStyle(mount, paper, 'top', `${Math.round(above ? bar.top - 10 - height : bar.bottom + 10)}px`);
+  setStyle(mount, paper, 'transform-origin', above ? 'bottom center' : 'top center');
+}
+
 function activateProxy(mount, record, anchor) {
   syncPopupAnchors(mount, record, anchor);
   const activeStreams = record.source.id === 'je-active-streams';
@@ -104,6 +121,7 @@ function activateProxy(mount, record, anchor) {
   if (anchor.hasAttribute('data-sleekfin-header-overflow-item')) mount.overflow.close();
 
   activateSource(mount, record);
+  if (record.key === 'jellyfin:user-menu' && mount.layoutMode === 'compact') centerCompactMenu(mount, anchor);
 
   if (trigger) {
     const panel = activeStreams ? document.querySelector('#je-active-streams-panel.je-as-panel-open') : document.querySelector('#user-view-overflow-menu[data-kefin-custom-overflow-menu]:not(.MuiModal-hidden) .MuiPaper-root');
