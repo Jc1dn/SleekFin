@@ -1,14 +1,14 @@
 {
   "category": "General",
-  "changelog": "Reused and restyled native Jellyfin and KefinTweaks UI across menus, dropdowns, Details Info, playlist cards, episode browsers, default headers, and hero facts, with aligned pickers, consistent episode badges, and Material Icons",
+  "changelog": "Pointed releases and catalog at the Jc1dn fork and disabled plugin auto-update",
   "description": "The ultimate Jellyfin Web revamp, with new elements, styles, plus compatible with the most popular plugins.",
   "guid": "da36c4ef-1d10-4169-8a68-26b194d5301a",
   "name": "SleekFin",
   "overview": "The ultimate Jellyfin Web revamp, with new elements, styles, plus compatible with the most popular plugins.",
   "owner": "Jc1dn",
   "targetAbi": "12.0.0.0",
-  "timestamp": "2026-12-03T11:59:53.0000000Z",
-  "version": "1.9.0.0",
+  "timestamp": "2026-12-06T20:36:00.0000000Z",
+  "version": "1.9.0.1",
   "status": "Active",
   "autoUpdate": false,
   "assemblies": [
