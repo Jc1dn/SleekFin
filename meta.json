@@ -1,14 +1,14 @@
 {
   "category": "General",
-  "changelog": "Added Island as a header provider so island-api buttons appear as Island items in the header bar and Header UI Builder, with default spots until placed",
+  "changelog": "Made the account menu open centred above or below the docked header bar on phones, like the other header panels",
   "description": "The ultimate Jellyfin Web revamp, with new elements, styles, plus compatible with the most popular plugins.",
   "guid": "da36c4ef-1d10-4169-8a68-26b194d5301a",
   "name": "SleekFin",
   "overview": "The ultimate Jellyfin Web revamp, with new elements, styles, plus compatible with the most popular plugins.",
   "owner": "Jc1dn",
   "targetAbi": "12.0.0.0",
-  "timestamp": "2026-12-06T21:04:38.0000000Z",
-  "version": "1.9.1.0",
+  "timestamp": "2026-12-06T22:05:31.0000000Z",
+  "version": "1.9.1.1",
   "status": "Active",
   "autoUpdate": false,
   "assemblies": [
