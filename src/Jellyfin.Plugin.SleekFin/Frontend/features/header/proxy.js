@@ -33,6 +33,15 @@ function resolveRecords(mount, settings) {
     }
   });
 
+  // Island items that a saved layout does not mention yet keep Island's default spots until they are placed or hidden in the Header Builder.
+  let islandStart = 0;
+  discoveries.forEach((record) => {
+    if (!record.key.startsWith('island:') || !record.inline || placed.has(record) || excluded.has(record)) return;
+    const separator = records.findIndex((entry) => entry.key === 'separator');
+    records.splice(record.key === 'island:notifications' ? (separator === -1 ? records.length : separator) : islandStart++, 0, record);
+    placed.add(record);
+  });
+
   const hidden = discoveries.filter((record) => record.headerSources?.length && !placed.has(record) && (!record.separate || excluded.has(record)));
   return { customized, hidden, records };
 }

@@ -206,6 +206,9 @@ function keyForSource(source) {
   if (!source || source.closest('[data-sleekfin-header-proxy], .sleekfin-builder-preview, .sleekfin-details-back-root')) return null;
   if (source.matches(`.mainDrawerButton, [data-sleekfin-header-brand], ${JE_LAUNCHER_SELECTOR}`)) return null;
 
+  const island = source.getAttribute('data-island-header-item');
+  if (island) return /^[a-z0-9-]{1,64}$/.test(island) ? `island:${island}` : null;
+
   const kefin = kefinKey(source);
   if (kefin) return kefin;
   if (source.parentElement?.matches('.MuiToolbar-root') && isNativeMenu(source)) return null;
@@ -453,6 +456,7 @@ function providerFor(key, source) {
   if (key.startsWith('kt:') || kefinKey(source)) return 'KefinTweaks';
   if (key.startsWith('je:') || source?.closest('#je-header-buttons-group, .jellyfinEnhancedSection, [id^="je-"], [id^="jellyfinEnhanced"]')) return 'JE';
   if (key.startsWith('sf:')) return 'SeerrFin';
+  if (key.startsWith('island:')) return 'Island';
   return 'Jellyfin';
 }
 
@@ -718,6 +722,7 @@ export function currentSource(record) {
   if (record.key === 'jellyfin:home') return kefinHomeCategory() === 'none' && /^#\/(?:home(?:\.html)?)?(?:\?tab=0)?$/.test(window.location.hash.toLowerCase());
   if (record.key === 'jellyfin:search') return /#?\/search(?:[?/#]|$)/.test((window.location.hash || window.location.pathname).toLowerCase());
   if (record.key === 'jellyfin:favorites') return ['/', '/home', '/home.html'].includes(appRoute()) && /[?&]tab=1(?:&|$)/.test(window.location.hash.toLowerCase());
+  if (record.key.startsWith('island:')) return record.source.getAttribute('aria-current') === 'page';
   if (record.key.startsWith('sf:')) return new RegExp(`[?&]seerrfintab=${record.key.slice(3)}(?:&|$)`).test((window.location.hash || '').toLowerCase());
   if (record.key.startsWith('je:')) {
     const id = record.key.slice(3);

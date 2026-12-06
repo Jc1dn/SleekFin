@@ -2076,7 +2076,7 @@
 
             function validBuilderId(id) {
                 if (id === 'source:v1:53f7a696156864b35ecf31acea817af9') return false;
-                return id === 'space' || id === 'separator' || /^jellyfin:(?:movies|shows|audio-player|back|cast|collections|favorites|folders|home|live-tv|more|playlists|search|syncplay|user-menu)$/.test(id) || /^jellyfin:view:[\da-f-]{16,64}$/.test(id) || /^(?:je|sf|kt):[a-z0-9-]{1,64}$/.test(id) || /^source:v1:[\da-f]{32}$/.test(id);
+                return id === 'space' || id === 'separator' || /^jellyfin:(?:movies|shows|audio-player|back|cast|collections|favorites|folders|home|live-tv|more|playlists|search|syncplay|user-menu)$/.test(id) || /^jellyfin:view:[\da-f-]{16,64}$/.test(id) || /^(?:je|sf|kt|island):[a-z0-9-]{1,64}$/.test(id) || /^source:v1:[\da-f]{32}$/.test(id);
             }
 
             function canonicalBuilderId(id) {
@@ -2393,6 +2393,13 @@
                     });
                 } else {
                     selectedBuilderItems = selectedBuilderItems.filter(function (id) { return hiddenBuilderItems.indexOf(id) === -1; });
+                    // Island items that a saved layout does not mention yet appear where the live header places them.
+                    var islandStart = 0;
+                    builderItems.forEach(function (item) {
+                        if (item.id.indexOf('island:') !== 0 || item.available === false || selectedBuilderItems.indexOf(item.id) !== -1 || hiddenBuilderItems.indexOf(item.id) !== -1) return;
+                        var separator = selectedBuilderItems.indexOf('separator');
+                        selectedBuilderItems.splice(item.id === 'island:notifications' ? (separator === -1 ? selectedBuilderItems.length : separator) : islandStart++, 0, item.id);
+                    });
                 }
                 refreshPreviewChrome();
                 renderBuilder();
