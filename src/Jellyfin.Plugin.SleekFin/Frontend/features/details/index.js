@@ -8,6 +8,7 @@ import { createSimilar } from './similar.jsx';
 import { createTrackPickers } from './trackPickers.js';
 
 const CONCEALED_CLASS = 'sleekfin-details-concealed';
+const HANDOFF_CLASS = 'sleekfin-details-handoff';
 const CONCEAL_EVENT = 'sleekfin:details-conceal';
 const DETAIL_PATH = /(^|\/)details\/?$/;
 const HISTORY_METHODS = ['pushState', 'replaceState'];
@@ -29,6 +30,7 @@ const state = {
   generation: 0,
   item: null,
   loadingId: '',
+  handoffTimer: 0,
   loadRequestId: 0,
   mount: null,
   page: null,
@@ -59,7 +61,19 @@ function route() {
 
 function conceal(concealed) {
   document.documentElement.classList.toggle(CONCEALED_CLASS, concealed);
-  if (concealed) document.dispatchEvent(new Event(CONCEAL_EVENT));
+  if (concealed) {
+    window.clearTimeout(state.handoffTimer);
+    document.documentElement.classList.remove(HANDOFF_CLASS);
+    document.dispatchEvent(new Event(CONCEAL_EVENT));
+  }
+}
+
+// Keeps the loading skeleton on screen while it fades out over the page's own entrance, so the two
+// read as one hand-off instead of the skeleton vanishing a frame before the page appears.
+function handOff() {
+  window.clearTimeout(state.handoffTimer);
+  document.documentElement.classList.add(HANDOFF_CLASS);
+  state.handoffTimer = window.setTimeout(() => document.documentElement.classList.remove(HANDOFF_CLASS), 360);
 }
 
 function detailPageOf(target) {
@@ -450,6 +464,7 @@ function concealUntilAlone(except) {
         except.classList.remove('sleekfin-details-entering');
       };
       except.addEventListener('animationend', finish);
+      handOff();
     }
     conceal(false);
     restoreCardFocus();

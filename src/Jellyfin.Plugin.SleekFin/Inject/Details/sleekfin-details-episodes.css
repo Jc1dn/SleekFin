@@ -176,6 +176,37 @@
     display: none;
 }
 
+/* Placeholder cards while a season loads, sized like the grid's 16:9 cards and 12px gap. */
+.sleekfin-details-episodes[data-state="loading"] .sleekfin-details-episode-list:not([data-view="list"])::before {
+    animation: sleekfin-details-skeleton-pulse 1.4s ease-in-out infinite alternate;
+    background: repeating-linear-gradient(to right, var(--sleekfin-skeleton-line, rgba(211, 215, 221, 0.16)) 0 380px, transparent 380px 392px);
+    border-radius: var(--sleekfin-compact-card-radius);
+    content: "";
+    grid-column: 1 / span 4;
+    height: 214px;
+}
+
+.sleekfin-details-episode-list[data-sleekfin-handoff] > .sleekfin-details-episode {
+    animation: sleekfin-details-episode-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sleekfin-details-episode-list[data-sleekfin-handoff] > .sleekfin-details-episode:nth-child(2) { animation-delay: 40ms; }
+.sleekfin-details-episode-list[data-sleekfin-handoff] > .sleekfin-details-episode:nth-child(3) { animation-delay: 80ms; }
+.sleekfin-details-episode-list[data-sleekfin-handoff] > .sleekfin-details-episode:nth-child(4) { animation-delay: 120ms; }
+.sleekfin-details-episode-list[data-sleekfin-handoff] > .sleekfin-details-episode:nth-child(n + 5) { animation-delay: 160ms; }
+
+@keyframes sleekfin-details-episode-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .sleekfin-details-episode.card {
     aspect-ratio: 16 / 9;
     border: 1px solid rgba(255, 255, 255, 0.06);

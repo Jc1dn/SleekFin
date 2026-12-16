@@ -1,4 +1,5 @@
 import { createScrollFeature } from '../scroll/index.js';
+import { startMagnetic, stopMagnetic } from './magnetic.js';
 import { MENU_CLASS, startNativeMenus, stopNativeMenus } from './menus.js';
 import { startNativeSelects, stopNativeSelects } from './selects.js';
 
@@ -74,6 +75,7 @@ function createThemeFeature() {
     WINDOW_EVENTS.forEach((eventName) => window.addEventListener(eventName, reconcile));
     startNativeMenus();
     startNativeSelects();
+    startMagnetic();
     reconcile();
     scroll.start();
   }
@@ -88,6 +90,7 @@ function createThemeFeature() {
     syncEnhancedTheme(false);
     scroll.stop();
     stopNativeSelects();
+    stopMagnetic();
   }
 
   return { start, stop };

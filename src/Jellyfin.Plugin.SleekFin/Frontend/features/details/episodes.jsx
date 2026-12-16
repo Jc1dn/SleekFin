@@ -259,9 +259,25 @@ function InlineEpisodes({ client, compactEpisodeGridCardsEnabled, dropdownStyle:
   }, [page, seasons]);
 
   useEffect(() => {
-    if (status === 'loading') return;
-    if (status === 'ready' && episodes.length) list.parentElement?.removeAttribute('data-state');
-    else list.parentElement?.setAttribute('data-state', 'empty');
+    const section = list.parentElement;
+    if (status === 'loading') {
+      section?.setAttribute('data-state', 'loading');
+      return undefined;
+    }
+    if (status !== 'ready' || !episodes.length) {
+      section?.setAttribute('data-state', 'empty');
+      return undefined;
+    }
+    const loaded = section?.getAttribute('data-state') === 'loading';
+    section?.removeAttribute('data-state');
+    if (!loaded) return undefined;
+    // The arriving cards take over from the skeleton row with a short staggered entrance.
+    list.setAttribute('data-sleekfin-handoff', 'true');
+    const timer = window.setTimeout(() => list.removeAttribute('data-sleekfin-handoff'), 700);
+    return () => {
+      window.clearTimeout(timer);
+      list.removeAttribute('data-sleekfin-handoff');
+    };
   }, [episodes, list, status]);
 
   useEffect(() => {
